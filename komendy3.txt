@@ -1,0 +1,131 @@
+I.
+finger tomdz
+printenv SHELL
+cat /etc/passwd | grep tomdz
+
+printenv > bash.txt
+tcsh
+printenv > tcsh.txt
+diff tcsh.txt bash.txt
+
+31c31
+< SHLVL=2
+---
+> SHLVL=1
+42c42
+< HOSTTYPE=x86_64-linux
+---
+> HOSTTYPE=x86_64
+49,54c49
+< _=/usr/bin/tcsh
+< VENDOR=unknown
+< OSTYPE=linux
+< MACHTYPE=x86_64
+< GROUP=tomdz
+< HOST=Laptop-Dzioba
+---
+> _=/usr/bin/printenv
+
+II.
+PWD=/home/tomdz/Programming/Linux/Zaj3
+USER=tomdz
+EDITOR
+VISUAL
+HOME=/home/tomdz
+TERM=xterm-256color
+PATH=/home/tomdz/.local/bin:/home/tomdz/anaconda3/bin:/home/tomdz/anaconda3/condabin:/home/tomdz/anaconda3/bin:/home/tomdz/.nvm/versions/node/v23.2.0/bin:/mnt/wslg/runtime-dir/fnm_multishells/674_1741803381896/bin:/home/tomdz/.local/share/fnm:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/Oculus/Support/oculus-runtime:/mnt/c/Program Files/Common Files/Oracle/Java/javapath:/mnt/c/Windows/system32:/mnt/c/Windows:/mnt/c/Windows/System32/Wbem:/mnt/c/Windows/System32/WindowsPowerShell/v1.0:/mnt/c/Windows/System32/OpenSSH:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0:/mnt/c/WINDOWS/System32/OpenSSH:/mnt/c/Program Files/MinGW/bin:/mnt/c/Program Files/Wolfram Research/WolframScript:/mnt/c/Install/Git/cmd:/mnt/c/Program Files/dotnet:/mnt/c/Install/Node.js:/mnt/c/Install/QuickTime/QTSystem:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR:/mnt/c/Program Files/PowerShell/7:/mnt/c/Users/tomdz/scoop/shims:/mnt/c/Users/tomdz/AppData/Local/Microsoft/WindowsApps:/mnt/c/Install/Microsoft VS Code/bin:/mnt/c/Users/tomdz/AppData/Roaming/npm:/snap/bin:/usr/bin
+MAIL
+LANG
+DISPLAY=:0
+LOGNAME=tomdz
+SHLVL=1
+SHELL=/bin/bash
+
+export ALFA=moja
+echo $ALFA
+
+
+export ZM=wart
+echo $ZM
+tcsh
+setenv ZM warto
+printenv ZM
+exit
+echo $ZM
+
+bash
+COS=tam
+printenv COS
+echo $COS
+bash
+printenv COS
+echo $COS
+exit
+export COS
+printenv COS
+echo $COS
+bash
+printenv COS
+echo $COS
+exit
+exit
+
+echo $PS1
+(base) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$
+export PS1='\u@\h:\w '
+tcsh
+printenv PS1
+\u@\h:\w
+set prompt = "%n@%m:%~ "
+
+Ustawienie prompta: użytkownik@komputer katalog
+PS1="\u@\h \w\$ "
+set prompt = "%n@%m %~%# "              # %~ – bieżący katalog (skrócony, jeśli jest w katalogu domowym), %# – symbol zachęty (% dla zwykłego użytkownika, # dla roota).
+Ustawienie prompta: godzina-katalog
+PS1="\t \w\$ "
+set prompt = "%t %~%# "
+
+
+Testowanie dziedziczenia prompta w sh/bash:
+PS1="TEST PROMPT \$ "
+bash
+Nowa powłoka nie dziedziczy ustawionego prompta, ponieważ zmienna PS1 nie została wyeksportowana.
+exit
+
+export PS1="TEST PROMPT \$ "
+bash
+exit
+
+tcsh
+set prompt = "TEST PROMPT %# "
+tcsh
+W tcsh zmienna prompt jest zawsze lokalna dla bieżącej powłoki i nie jest dziedziczona przez powłoki potomne. Aby ustawić prompt w nowej powłoce, należy go ponownie zdefiniować.
+Wynik: Nowa powłoka nie dziedziczy ustawionego prompta.
+exit
+
+
+III.
+alias
+
+alias ls='ls -alF
+alias ll='ls -l
+alias strona='lynx -display_charset=utf-8 https://fais.uj.edu.pl/'
+unalias strona
+
+IV.
+
+echo $SHELL     -> /bin/bash
+echo "$SHELL"   -> /bin/bash
+echo '$SHELL'   -> $SHELL
+
+echo \$SHELL    -> $SHELL
+echo \\$SHELL   -> \/bin/bash
+echo \$$SHELL   -> $/bin/bash
+
+echo "system to: uname"     -> system to: uname
+echo "system to: 'uname'"   -> system to: 'uname'
+echo "system to: `uname`"   -> system to: Linux
+
+echo "ls -l"    -> ls -l
+echo 'ls -l'    -> ls -l
+echo `ls -l`    -> wywołanie ls -l

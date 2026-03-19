@@ -1,0 +1,103 @@
+I.
+sudo useradd user1
+sudo useradd -s /bin/bash user2
+sudo useradd -d /home/custom_dir user3 (Dodanie opcji -m spowodowałoby również utworzenie tego katalogu)
+sudo useradd -u 1500 user4
+sudo useradd -g GroupName user5
+sudo passwd user1
+
+useradd -D
+sudo useradd -D -s /bin/bash
+sudo useradd -D -b /home/users
+sudo groupadd new_group
+sudo usermod -g new_group user1
+
+sudo adduser user1
+sudo adduser --shell /bin/bash user2
+sudo adduser --home /home/custom_dir user3
+sudo adduser --uid 1500 user4
+sudo nano /etc/adduser.conf
+
+sudo groupadd biuro
+sudo groupadd praca
+cat /etc/group | grep -E 'praca|biuro'
+
+sudo adduser user2
+sudo addgroup user2 praca
+sudo addgroup user1 biuro
+sudo nano /etc/group
+
+sudo deluser user1
+sudo deluser user2
+Nie, usunięcie konta NIE usuwa automatycznie jego grupy!
+sudo delgroup biuro
+sudo delgroup praca
+
+sudo adduser --system --shell /usr/sbin/nologin nazwa_konta
+grep nazwa_konta /etc/passwd
+Hasło powinno zostać nieustawione.
+Domyślna powłoka konta systemowego to /usr/sbin/nologin lub /bin/false:
+/usr/sbin/nologin – elegancko odmawia dostępu i wypisuje komunikat.
+/bin/false – natychmiast kończy sesję bez komunikatu.
+
+II.
+
+id
+id root
+groups
+
+grep nazwa_konta /etc/passwd
+sudo chfn nazwa_konta
+grep nazwa_konta /etc/passwd
+sudo usermod -l acc_name nazwa_konta
+grep acc_name /etc/passwd
+
+cat /etc/shells
+sudo chsh -s /bin/sh acc_name
+
+sudo nano /etc/passwd
+nazwa_użytkownika:x:UID:GID:komentarz:katalog_domowy:powłoka
+
+touch file
+nano plik.txt
+ls -ln
+sudo usermod -l user user1
+ls -ln
+Czy zmiana nazwy konto lub grupy pociąga za sobą zmianę uid i gid? NIE
+
+--lock (Lock the password of the named account)
+sudo passwd -l user1
+passwd: password expiry information changed.
+sudo passwd -S user1
+user1 L 05/18/2025 0 99999 7 -1 (L oznacza locked)
+
+sudo grep user1 /etc/shadow
+user1:$y$j9T$BtNjW6TVK49WmuJR9RElS.$unD6ChCi00IAM4kMb021FzDLMr5E4Paa09gp7qF4063:20226:0:99999:7:::
+nano /etc/shadow
+user1:!$y$j9T$BtNjW6TVK49WmuJR9RElS.$unD6ChCi00IAM4kMb021FzDLMr5E4Paa09gp7qF4063:20226:0:99999:7::: (Dodanie znaku ! przed zaszyfrowanym hasłem w pliku /etc/shadow blokuje konto)
+sudo passwd -u user1 (odblokowanie konta)
+
+
+sudo chsh -s /bin/false user1 (natychmiastowe zakończenie bez komunikatu)
+sudo chsh -s /usr/sbin/nologin user1 (z komunikatem o braku możliwości logowania)
+
+III.
+
+mount | grep " / "
+sudo fdisk /dev/sda2
+p - wyświetlenie aktualnej tablicy partycji
+F - wyświetlenie wolnego miejsca na dysku
+n - utworzenie nowej partycji
+w - zapisanie zmian i wyjście
+q - wyjście bez zapisywania zmian
+
+free -h
+cat /etc/fstab | grep swap
+sudo swapoff -a
+free -h
+
+sudo dd if=/dev/zero of=/root/my.swap bs=1M count=16
+sudo losetup /dev/loop5 /root/my.swap
+losetup -a   # Wyświetli wszystkie używane urządzenia loop
+
+IV.

@@ -1,0 +1,43 @@
+man 1 ls
+man 1 cp
+man 1 mkdir
+man 1 rm
+
+ls -aAFdR
+mkdir testowy -p -m=700
+
+export LANG=pl_PL.UTF-8 (nie dziala?)
+
+cd $HOME
+cd ~
+cd
+
+mkdir -p unix/lab2/alfa/one
+mkdir -p unix/lab2/beta/two
+mkdir -p unix/lab2/beta/prima/three
+ls -R
+
+echo "jakis napis" > plik  # tworzy plik o nazwie "plik" z zawartoscia "jakis napis"
+touch plik                 # tworzy pusty plik o nazwie "plik"
+tree 					   # Tworzy ładne drzewko katalogów
+
+ls /usr/bin/ ls b*
+ls /usr/bin/ ls b?
+ls /usr/bin/ ls *.sh
+ls /usr/bin/??
+ls /usr/bin/base??
+ls /usr/bin/g*.sh
+
+cd - 			# przechodzi do katalogu poprzedniego
+cd ~tomdz       # przejście do katalogu domowego użytkownika "tomdz"
+
+
+echo "cos" > unix/lab2/plik
+ls -l plik
+chmod u+x plik
+ls -l plik
+./plik
+
+umask
+umask -S
+

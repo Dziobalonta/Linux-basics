@@ -1,0 +1,33 @@
+II.
+gcc showip.c -o showip
+./showip www.yahoo.com
+./showip uj.edu.pl
+
+int getaddrinfo(const char *node, const char *service,
+                const struct addrinfo *hints,
+                struct addrinfo **res);
+
+node - nazwa hosta lub adres IP (może być NULL)
+service - nazwa usługi lub numer portu (może być NULL)
+hints - wskaźnik do struktury addrinfo z kryteriami wyszukiwania (może być NULL)
+res - wskaźnik do wskaźnika, gdzie zostanie zapisany wynik
+
+Wartość zwracana:
+0 - sukces
+Niezerowa wartość - kod błędu (np. EAI_NONAME, EAI_MEMORY, EAI_SYSTEM, itp.)
+
+status = getaddrinfo("www.example.com", "80", &hints, &res);
+if (status != 0) {
+    fprintf(stderr, "getaddrinfo error: %s\n", gai_strerror(status));
+    return 1;
+}
+
+III.
+
+./simple-server
+gcc simple-server.c -o simple-server
+telnet localhost 3490
+    Trying 127.0.0.1...
+    Connected to localhost.
+    Escape character is '^]'.
+    Hello, world!Connection closed by foreign host.

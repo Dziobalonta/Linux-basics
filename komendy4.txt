@@ -1,0 +1,176 @@
+I.
+lynx www.uj.edu.pl
+lynx www.agh.edu.pl
+jobs
+[1]-  Stopped                 lynx www.uj.edu.pl
+[2]+  Stopped                 lynx www.agh.edu.pl
+
+lynx www.pk.edu.pl
+jobs
+[1]   Stopped                 lynx www.uj.edu.pl
+[2]-  Stopped                 lynx www.agh.edu.pl
+[3]+  Stopped                 lynx www.pk.edu.pl
+
+fg %2 # Przywraca job do działania, w tym przypadku agh
+fg %3 # Przywraca pk
+fg %1 # Przywraca uj
+
+kill %3 # nie znika, wysyła sygnał SIGTERM
+
+kill -9 %3 # zabija job, wysyła sygnał SIGKILL
+jobs
+[1]-  Stopped                 lynx www.uj.edu.pl
+[2]   Stopped                 lynx www.agh.edu.pl
+[3]+  Killed                  lynx www.pk.edu.pl
+
+II.
+
+ps # przedstawia stan aktulanych procesów
+-A # Wybiera wszystkie procesy
+-a # Wybiera wszystkie procesy bez SessionLoaderów
+-u # Wybiera po user ID albo nazwie
+-s # Wybiera po ID sesji
+-p # Wybiera poszczególny procs po PID
+
+ps -s
+ps -u
+ps -A
+
+tty # wypisuje nazwę termianala podłączoną do standardowego wyjścia
+& # Uruchamia proces w tle
+
+
+Terminal A:
+ps -s
+tty
+sleep 1000 &
+[1] <PID>
+jobs -l
+
+Terminal B:
+ps -s
+tty
+kill -9 <PID>
+
+
+chsh
+[wpisz hasło]
+[Naciśnij Enter] # Enter the new value, or press ENTER for the default
+
+kill -l
+ 1) SIGHUP       2) SIGINT       3) SIGQUIT      4) SIGILL       5) SIGTRAP
+ 6) SIGABRT      7) SIGBUS       8) SIGFPE       9) SIGKILL     10) SIGUSR1
+11) SIGSEGV     12) SIGUSR2     13) SIGPIPE     14) SIGALRM     15) SIGTERM
+16) SIGSTKFLT   17) SIGCHLD     18) SIGCONT     19) SIGSTOP     20) SIGTSTP
+21) SIGTTIN     22) SIGTTOU     23) SIGURG      24) SIGXCPU     25) SIGXFSZ
+26) SIGVTALRM   27) SIGPROF     28) SIGWINCH    29) SIGIO       30) SIGPWR
+31) SIGSYS      34) SIGRTMIN    35) SIGRTMIN+1  36) SIGRTMIN+2  37) SIGRTMIN+3
+38) SIGRTMIN+4  39) SIGRTMIN+5  40) SIGRTMIN+6  41) SIGRTMIN+7  42) SIGRTMIN+8
+43) SIGRTMIN+9  44) SIGRTMIN+10 45) SIGRTMIN+11 46) SIGRTMIN+12 47) SIGRTMIN+13
+48) SIGRTMIN+14 49) SIGRTMIN+15 50) SIGRTMAX-14 51) SIGRTMAX-13 52) SIGRTMAX-12
+53) SIGRTMAX-11 54) SIGRTMAX-10 55) SIGRTMAX-9  56) SIGRTMAX-8  57) SIGRTMAX-7
+58) SIGRTMAX-6  59) SIGRTMAX-5  60) SIGRTMAX-4  61) SIGRTMAX-3  62) SIGRTMAX-2
+63) SIGRTMAX-1  64) SIGRTMAX
+
+nice -n 3 sleep 1000 &
+
+ps -o pid,ni,comm -C sleep
+ PID  NI COMMAND
+15765   3 sleep
+
+renice -n 5 -p 15765
+15765 (process ID) old priority 3, new priority 5
+
+ps -o pid,ni,comm -C sleep
+  PID  NI COMMAND
+15765   5 sleep
+
+renice -n 2 -p 15765
+renice: failed to set priority for 15765 (process ID): Permission denied
+
+ps -o pid,ni,comm -p <PID>
+
+pid # identyfikator procesu (PID)
+ni # wartość nice
+comm # nazwa polecenia
+
+III.
+ps > ps.txt
+ls > ls.txt
+finger > finger.txt
+who > who.txt
+
+ps
+ps > plik1
+more plik1
+ls > plik2
+more plik2
+ps >> plik2
+more plik2
+
+> # Nadpisuje zawartość pliku
+>> # Dopisuje do pliku
+
+
+kill 1
+kill 1 1>a 2>b
+1> # przekierowuje standardowe wyjście (stdout) do pliku.
+2> # przekierowuje standardowe błędy (stderr) do pliku.
+
+ps > plik
+cat plik
+sort plik > plik
+cat plik
+
+ps > plik
+cat plik
+sort plik >> plik
+cat plik
+
+IV.
+nano spis
+
+cherry
+banana
+kiwi
+apple
+strawberry
+usr1
+usr2
+usr3
+usr4
+usr5
+usr6
+
+more spis 
+sort spis > spis.alf
+more spis.alf
+
+head spis.alf # wyswietla domyslnie 10
+head -n 5 spis.alf
+head -n 5 spis.alf > spis.alf.pocz
+
+tail spis.alf # wyswietla domyslnie 10
+tail -n 5 spis.alf > spis.alf.kon
+
+grep # służy do wyszukiwania zadanych wyrażeniami regularnymi wzorców w tekście:
+grep napis [plik]
+-i # ignoruje wielkość znaków
+-v # odwraca działanie (wyświetla wszystko poza napisem)
+
+
+grep "usr" spis.alf
+grep "k" spis.alf
+grep "usr" # Czyta dane z standardowego wejścia, to samo z tail
+
+
+Znak końca znaku EOF - End of File
+Wysyła się go ctrl-D w strumieniu w terminalu
+
+| # znak łączenia strumieni pozwala przesyłać output z jednego polecenia do drugiego
+ls | sort | grep 'k' | head
+nice du -sk /usr/local/* 2> /dev/null | sort -rn | head
+
+VI.
+Pobrać link do strony do pliku nbp.html
+

@@ -1,0 +1,20 @@
+I.
+find /usr/bin -name "au*"
+find /tmp -user root
+find /tmp -mtime -1
+find /tmp -perm 700
+
+II.
+WYNIK=`date`
+WYNIK="System pracuje od `uptime -p`, jest zalogowanych `uptime | awk '{print $4}'` uzytkownikow"
+
+III.
+find /usr/bin -name "*p" -print | sort | head -n 7
+find /usr/bin -name "*ubuntu*" -print | wc -l
+who | awk '$NF ~ /^149\.156\./ {print $1}' | sort -u > spis
+tail -n 6 tekst | grep 'coś' | awk '{print $0 " " length}'
+
+IV.
+code DateNameTime.sh
+chmod u+x DateNameTime.sh
+bash DateNameTime.sh

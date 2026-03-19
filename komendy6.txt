@@ -1,0 +1,22 @@
+II.
+sed '' /etc/passwd
+sed 's/:/ /g' /etc/passwd       # s(subsitute)/co_zamieniamy/na_co_zamieniamy/flagi
+sed 's/:.*//' /etc/passwd
+sed -n '4p;7p;10p;13p' /etc/passwd
+sed '3,5p;d' /etc/passwd
+sed -n '/^z.*/p' /etc/passwd
+sed -n '/^[s|t].*/p' /etc/passwd
+sed '/lo/d' /etc/networks
+sed "s/root/$USER/g" /etc/passwd
+sed -i "/www/ s/root/$USER/g" ./passwd_test
+sed '/^$/d' ./passwd_test
+sed 's/r/k/g' ./passwd_test
+sed -i 'y/abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ/nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM/' cypher
+sed 's/link-local/#link-local' /etc/networks
+sed 's:\(.\):\1 X :' plik        sed 's:\(.....\):\1 X :' plik
+sed 's/^\(.\{2\}\)/\1\1\1/' plik
+sed -n '/^video/=' /etc/mime.types | paste - <(sed -n '/^video/p' /etc/mime.types)
+sed 's/[^:]*://;s/:.*$//'
+sed = plik.txt | sed 'N;s/\n/\t/'
+change_shell_script.sh
+rev_passwd_lines.sh

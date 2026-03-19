@@ -1,0 +1,11 @@
+I.
+gcc -Wall -ansi -pedantic f1.c -o f1
+nano file
+./f1 file
+./f1 shorter
+gcc -Wall -ansi -pedantic f2.c -o f2
+./f2 file1 file2
+
+II.
+gcc -Wall -ansi -pedantic d2.c -o d2
+./d2

@@ -1,0 +1,69 @@
+I.
+gpg --gen-key
+
+Real name: Tomasz
+Email address: tom.dziob@gmail.com
+You selected this USER-ID:
+    "Tomasz <tom.dziob@gmail.com>"
+
+pub   rsa3072 2025-04-24 [SC] [expires: 2027-04-24]
+      4706D28B71E66C1AD4B3B71BBE5F610BB142B697
+uid                      Tomasz <tom.dziob@gmail.com>
+sub   rsa3072 2025-04-24 [E] [expires: 2027-04-24]
+
+mcrypt -a des 2crypt
+mdecrypt 2crypt.nc
+
+
+gpg -‐list-keys
+
+gpg -a --export Tomasz > my_public_key.asc
+gpg --import someones_public_key.asc
+
+gpg --sign --armor -o signed.sign 2sign
+gpg --verify signed.sign
+
+gpg -sear Tomasz -o sigNcyp.asc 2sign
+
+
+II.
+ssh -v dziob_1196522@spk-ssh.if.uj.edu.pl
+
+scp lab8.pub dziob_1196522@spk-ssh.if.uj.edu.pl:.ssh/lab8.pub-laptop
+dziob_1196522@spk-ssh.if.uj.edu.pl's password:
+lab8.pub                              100%  573   125.5KB/s   00:00
+
+ssh dziob_1196522@spk-ssh.if.uj.edu.pl 'cat .ssh/lab8.pub-laptop >> .ssh/authorized_keys'
+
+ssh [-A] dziob_1196522@spk-ssh.if.uj.edu.pl
+
+III.
+md5sum 2crypt
+060ca0870c11bd1c1dc7e66c0031aaea  2crypt
+md5sum 2sign
+75247b9ccbdf457c927dfe175236fe00  2sign
+
+taka sama długość niezależnie od contentu w środku
+
+head 2sign
+coś do podpisania
+
+echo dopisuje >> 2sign
+
+head 2sign
+coś do podpisania
+dopisuje
+
+md5sum 2sign
+7c7ead7d9bcd09253ea78d06858d1006  2sign
+
+
+cały hash sie zmienia
+
+md5sum 2crypt 2sign > MD5SUMS
+head MD5SUMS
+060ca0870c11bd1c1dc7e66c0031aaea  2crypt
+7c7ead7d9bcd09253ea78d06858d1006  2sign
+
+IV.
+mcrypt -a enigma 2crypt
